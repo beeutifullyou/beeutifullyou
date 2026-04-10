@@ -1,0 +1,122 @@
+:root {
+  --bg: #0f1020;
+  --card: #181a2f;
+  --card-2: #1f2340;
+  --text: #ecf0ff;
+  --muted: #aab4e4;
+  --accent: #72d0ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top right, #25295c 0%, var(--bg) 55%);
+  min-height: 100vh;
+}
+
+.app {
+  width: min(1100px, 96vw);
+  margin: 2rem auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.5rem;
+}
+
+header {
+  grid-column: 1 / -1;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.6rem;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: linear-gradient(135deg, var(--card), var(--card-2));
+  border-radius: 16px;
+  padding: 1rem;
+  border: 1px solid #2b3160;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.upload {
+  display: grid;
+  gap: 0.5rem;
+}
+
+input[type='file'] {
+  border: 1px dashed #5f77d4;
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #111433;
+  color: var(--text);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+input[type='range'] {
+  width: 100%;
+}
+
+button {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #4a6eff;
+  color: white;
+}
+
+button[disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+#downloadBtn {
+  background: #00a889;
+}
+
+.meta {
+  font-size: 0.9rem;
+}
+
+.preview canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  border: 1px solid #4450a3;
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}
