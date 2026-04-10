@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seamless Pattern Maker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Seamless Pattern Maker</h1>
+        <p>
+          Upload one clipart file and generate a production-ready seamless tile exported at
+          <strong>12 x 12 inches, 300 DPI</strong>.
+        </p>
+      </header>
+
+      <section class="panel controls">
+        <label class="upload">
+          <span>Upload clipart (PNG/JPG/WebP/SVG)</span>
+          <input id="fileInput" type="file" accept="image/*" />
+        </label>
+
+        <div class="row">
+          <label>
+            Density
+            <input id="density" type="range" min="10" max="120" value="50" />
+          </label>
+          <output id="densityValue">50</output>
+        </div>
+
+        <div class="row">
+          <label>
+            Base Scale
+            <input id="scale" type="range" min="15" max="100" value="45" />
+          </label>
+          <output id="scaleValue">45%</output>
+        </div>
+
+        <button id="generateBtn" disabled>Generate Seamless Pattern</button>
+        <button id="downloadBtn" disabled>Download 12x12 @ 300DPI PNG</button>
+
+        <p class="meta">Output size: 3600 x 3600 px (12 x 12 inches @ 300 DPI)</p>
+      </section>
+
+      <section class="panel preview">
+        <h2>Preview</h2>
+        <canvas id="previewCanvas" width="900" height="900" aria-label="Pattern preview"></canvas>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
